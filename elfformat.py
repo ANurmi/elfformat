@@ -34,7 +34,7 @@ from elftools.elf.elffile import ELFFile
 
 
 def die(msg: str) -> None:
-    sys.exit(f"elf2hex: error: {msg}")
+    sys.exit(f"elfformat: error: {msg}")
 
 
 def parse_int(s: str) -> int:
