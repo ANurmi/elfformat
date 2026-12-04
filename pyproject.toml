@@ -1,0 +1,15 @@
+[project]
+name = "elfformat"
+version = "0.1.0"
+description = "Convert ELF PT_LOAD segments to flat $readmemh hex memory images"
+readme = "README.md"
+authors = [{ name = "Antti Nurmi" }]
+requires-python = ">=3.10"
+dependencies = ["pyelftools>=0.31"]
+
+[project.scripts]
+elfformat = "elfformat.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

@@ -4,16 +4,20 @@ Converts the loadable (PT_LOAD) segments of one or more ELF files into flat hex 
 
 ## Requirements
 
-[uv](https://docs.astral.sh/uv/). The script declares its dependency (`pyelftools`) inline, pinned in `elfformat.py.lock`. uv installs it on the first run.
+[uv](https://docs.astral.sh/uv/). The only dependency, `pyelftools`, is pinned in `uv.lock`; uv installs it into `.venv` on the first run.
 
 ## Usage
 
+From this directory:
+
 ```sh
-./elfformat.py prog.elf -o out/mem                         # out/mem.hex, sized to fit the data
-./elfformat.py prog.elf -o out/mem --size 64K              # 64 KiB memory, padded with --fill
-./elfformat.py prog.elf -o out/mem --width 64 --depth 4096 # 4096 x 64-bit words
-./elfformat.py boot.elf app.elf -o out/mem --base 0x1c000000 --size 512K --banks 4 --instances 2
+uv run elfformat prog.elf -o out/mem                         # out/mem.hex, sized to fit the data
+uv run elfformat prog.elf -o out/mem --size 64K              # 64 KiB memory, padded with --fill
+uv run elfformat prog.elf -o out/mem --width 64 --depth 4096 # 4096 x 64-bit words
+uv run elfformat boot.elf app.elf -o out/mem --base 0x1c000000 --size 512K --banks 4 --instances 2
 ```
+
+To use it from anywhere, install it as a tool with `uv tool install /path/to/elfformat` and run `elfformat ...`, or run it without installing with `uvx --from /path/to/elfformat elfformat ...`. `python -m elfformat` also works inside the project environment.
 
 | Option | Meaning |
 |---|---|
